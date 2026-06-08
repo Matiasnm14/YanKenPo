@@ -1,0 +1,6 @@
+dataset_manos.csv
+DataSets/
+resources/
+*.pth
+.idea/
+.git

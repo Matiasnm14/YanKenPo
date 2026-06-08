@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YanKenPo - Invencible</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0f172a; color: white; overflow: hidden; }
+        .mirror { transform: scaleX(-1); }
+        .vs-badge { text-shadow: 0 0 20px #3b82f6; }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-center">
+
+    <div class="flex flex-col items-center">
+    <div class="flex justify-between w-full px-2 mb-2">
+        <h2 class="text-2xl font-bold text-cyan-400">TÚ</h2>
+        <span id="score-player" class="text-4xl font-black text-white">0</span>
+    </div>
+    <div class="relative w-[500px] aspect-video rounded-3xl border-4 border-cyan-500 overflow-hidden shadow-[0_0_50px_rgba(6,182,212,0.3)]">
+        <video id="webcam" class="mirror absolute w-full h-full object-cover" autoplay playsinline></video>
+        <canvas id="output_canvas" class="mirror absolute w-full h-full"></canvas>
+    </div>
+    <p id="player-gesture" class="mt-4 text-xl font-mono">Esperando...</p>
+</div>
+
+<div class="vs-badge text-6xl font-black italic text-white">VS</div>
+
+<div class="flex flex-col items-center">
+    <div class="flex justify-between w-full px-2 mb-2">
+        <span id="score-cpu" class="text-4xl font-black text-white">0</span>
+        <h2 class="text-2xl font-bold text-red-500">CPU</h2>
+    </div>
+    <div id="cpu-container" class="w-[500px] aspect-video rounded-3xl border-4 border-red-600 bg-slate-800 flex items-center justify-center shadow-[0_0_50px_rgba(220,38,38,0.3)]">
+        <img id="cpu-image" src="" class="h-[80%] hidden drop-shadow-2xl">
+        <div id="cpu-placeholder" class="text-6xl text-slate-600 font-bold">?</div>
+    </div>
+    <p id="game-status" class="mt-4 text-3xl font-black text-white italic">¡ATRÉVETE!</p>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
